@@ -19,10 +19,8 @@ var (
 )
 
 var removedOAuthProviders = []string{
-	"CloudflareAccess",
 	"qq",
 }
-
 func CurrentProvider() factory.IOidcProvider {
 	mu.Lock()
 	defer mu.Unlock()
@@ -104,7 +102,6 @@ func Initialize() error {
 	}
 	return nil
 }
-
 func cleanupRemovedProviders() {
 	cfg, _ := config.GetAs[string](config.OAuthProviderKey, "github")
 	for _, removed := range removedOAuthProviders {
