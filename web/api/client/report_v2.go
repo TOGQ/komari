@@ -57,7 +57,7 @@ func handleV2RPC(uuid string, req v2.Request, allowWait, markPresence bool) v2.R
 		if err := bindV2Params(req.Params, &params); err != nil {
 			return v2.Error(req.ID, -32602, "invalid report params", err.Error())
 		}
-		if err := ingestReport(uuid, params.Report, markPresence); err != nil {
+		if err := ingestReport(uuid, params.Report, 2, markPresence); err != nil {
 			return v2.Error(req.ID, -32000, "failed to save report", err.Error())
 		}
 		return v2.Success(req.ID, gin.H{
@@ -101,7 +101,7 @@ func handleV2RPC(uuid string, req v2.Request, allowWait, markPresence bool) v2.R
 			return v2.Error(req.ID, -32602, "invalid pull params", err.Error())
 		}
 		if markPresence {
-			refreshPostPresence(uuid)
+			refreshPostPresence(uuid, 2)
 		}
 		agent_runtime.MarkV2Client(uuid)
 		timeout := 0 * time.Second
